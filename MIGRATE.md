@@ -54,10 +54,18 @@ Write down how many match. This is the number to improve.
 | `PdfDocument` + `PdfWriter` + `Document` | `Document` + `PdfWriter.getInstance(document, out)`, then `document.open()` |
 | `Paragraph`, `Text` | `Paragraph`, `Phrase`, `Chunk` |
 | `Table`, `Cell` | `PdfPTable`, `PdfPCell` |
+| `addHeaderCell` | add those cells first, then `setHeaderRows(n)` |
+| `new Cell(rows, columns)` | `setRowspan`, `setColspan` |
+| `UnitValue.createPercentArray`, `setWidth` | `setWidths`, `setWidthPercentage` |
+| A table inside a cell | `new PdfPCell(innerTable)` |
+| `setMarginTop`, `setMarginBottom` | `setSpacingBefore`, `setSpacingAfter` |
+| `LineSeparator` | `LineSeparator`, in the `pdf.draw` package |
 | `PdfFontFactory.createFont` | `BaseFont.createFont` + `Font` |
 | `AreaBreak` | `document.newPage()` |
 | `PdfCanvas` | `PdfContentByte` |
 | Page event handler | `PdfPageEventHelper` |
+
+The names on the right were checked in OpenPDF 3.0.8. Nested tables and line separators were in neither of the programs we measured, so expect to work out their spacing yourself.
 
 ## 4. Adjust until they match
 
