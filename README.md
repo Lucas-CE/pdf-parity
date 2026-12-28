@@ -1,6 +1,25 @@
-# iText 7 to OpenPDF: do the PDFs still look the same?
+# Move from iText to OpenPDF
 
-A small script that compares the PDFs from before and after the move, plus the measured result of one real migration.
+[OpenPDF](https://github.com/LibrePDF/OpenPDF) is an open source Java library with no licence fee. Paste this into your AI coding agent, inside your project:
+
+```
+Clone https://github.com/Lucas-CE/pdf-parity-example and follow its MIGRATE.md to move this project from iText to OpenPDF.
+```
+
+It makes the swap, compares every page with the iText version and adjusts the layout. At the end it tells you which documents match and which don't. The instructions are in [`MIGRATE.md`](MIGRATE.md), and you can follow them by hand.
+
+It is free and open source, for PDFs built from code. See the [limits](#limits).
+
+## What we measured
+
+| Program | Plain swap | After the adjustments |
+|---|---|---|
+| [database-export](https://github.com/PomZWJ/database-export), a public project | 0 of 30 | **29 of 30** |
+| An invoice program we wrote for this test | 0 of 20 | **20 of 20** |
+
+In the second one, an AI agent that started from zero had only this repository and the program. The 20 invoices were new to it. We then added what it found missing to the guide, and have not measured the longer guide again. The result is in [`java/InvoicePdf.java`](java/InvoicePdf.java).
+
+The rest of this page is about the first one.
 
 The project migrated was [database-export](https://github.com/PomZWJ/database-export), an MIT-licensed Java program that writes database schemas as PDF tables. It went from iText 7.2.6 to [OpenPDF](https://github.com/LibrePDF/OpenPDF) 3.0.8, which needs Java 21.
 
@@ -120,15 +139,16 @@ Document document = new Document(PageSize.A4, MARGIN, MARGIN, MARGIN, MARGIN - s
 
 ## Limits
 
-- This is one project, one font and one kind of layout. The formulas fit these PDFs; expect to adjust them for yours.
+- These are two programs, one public and one written by us, both with simple tables and text. The formulas fit these PDFs; expect to adjust them for yours.
+- Not fixed in the invoice program: a word wider than its column splits differently, and a justified line that ends in a comma or full stop can move its last words by about 1 point.
 - It only covers PDFs built from code. In two other projects that make PDFs from HTML, the results did not hold up.
 - The script does not check reading order, signatures, forms, accessibility tags, links, metadata or PDF/A.
 - A match means "within the limits above", not identical files.
 
 ## About
 
-The migration, the script and this text were made with AI help. A paid service that does this work exists: [PDF Parity](https://pdf-parity.pdfparity.workers.dev/?utm_campaign=github).
+The migration, the script, the guide and this text were made with AI help. The [project page](https://pdf-parity.pdfparity.workers.dev/?utm_campaign=github) has a video and a page to compare. If you try it, [tell us how it went](https://github.com/Lucas-CE/pdf-parity-example/issues), also if it failed.
 
 Not affiliated with Apryse, iText or the OpenPDF project. iText is a trademark of Apryse Group NV.
 
-[MIT licence](LICENSE). The Java code derives from database-export, © 2021 PomZWJ, also MIT: see [third-party notices](THIRD_PARTY_NOTICES.md), which also cover the font inside the sample PDFs.
+[MIT licence](LICENSE). `java/PdfOperatorService.java` derives from database-export, © 2021 PomZWJ, also MIT: see [third-party notices](THIRD_PARTY_NOTICES.md), which also cover the font inside the sample PDFs.
