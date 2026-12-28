@@ -3,7 +3,7 @@
 [OpenPDF](https://github.com/LibrePDF/OpenPDF) is an open source Java library with no licence fee. Paste this into your AI coding agent, inside your project:
 
 ```
-Clone https://github.com/Lucas-CE/pdf-parity-example and follow its MIGRATE.md to move this project from iText to OpenPDF.
+Clone https://github.com/Lucas-CE/pdf-parity and follow its MIGRATE.md to move this project from iText to OpenPDF.
 ```
 
 It makes the swap, compares every page with the iText version and adjusts the layout. At the end it tells you which documents match and which don't.
@@ -104,7 +104,7 @@ The limits were set before the migration and did not change after seeing the res
 
 ## About
 
-The migration, the script, the guide and this text were made with AI help. The [project page](https://pdf-parity.pdfparity.workers.dev/?utm_campaign=github) has a video and a page to compare. If you try it, [tell us how it went](https://github.com/Lucas-CE/pdf-parity-example/issues), also if it failed.
+The migration, the script, the guide and this text were made with AI help. The [project page](https://pdf-parity.pdfparity.workers.dev/?utm_campaign=github) has a video and a page to compare. If you try it, [tell us how it went](https://github.com/Lucas-CE/pdf-parity/issues), also if it failed.
 
 Not affiliated with Apryse, iText or the OpenPDF project. iText is a trademark of Apryse Group NV.
 
